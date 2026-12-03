@@ -54,6 +54,21 @@ which form failed and the error type.
    Cloud, then add the DNS records it shows you in GoDaddy (DNS → Manage DNS).
    HTTPS certificates are issued automatically.
 
+### Build and deploy commands
+
+Laravel Cloud → your environment → Settings → Deployments:
+
+- **Build commands:**
+  `composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader`
+  No npm step is needed. If one is listed, it's harmless: `npm run build` does nothing here.
+- **Deploy commands:** none are required, because the app uses no database. If
+  `php artisan migrate --force` is listed, it's harmless too (it creates an
+  empty SQLite file).
+
+After a deploy, `/up` should return 200 and `/` the Home page. If both return
+a plain "404 Not Found / nginx" page, the server isn't serving this app's
+`public/` folder at all. That's a Laravel Cloud setting, not something in the code.
+
 ### Environment variables
 
 | Variable | Value / where to get it |
