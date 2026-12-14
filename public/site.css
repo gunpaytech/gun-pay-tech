@@ -60,3 +60,4 @@ main section>div{padding-top:48px !important;padding-bottom:48px !important}
 .verse-text,.verse-ref{transition:opacity .6s ease}
 .verse-fading .verse-text,.verse-fading .verse-ref{opacity:0}
 @media (prefers-reduced-motion: reduce){.verse-img,.verse-text,.verse-ref{transition:none}}
+@media (prefers-reduced-motion: no-preference){html{scroll-behavior:smooth}}
