@@ -1,5 +1,6 @@
-/* Home page: rotates the scripture engraved on the pistol and the caption below it
-   every minute. Without JavaScript, Psalm 144:1 simply stays in place. */
+/* Home page: rotates the scripture on the pistol (one engraved photo per verse,
+   cross-faded) and the caption below it every minute. Without JavaScript,
+   Psalm 144:1 simply stays in place. */
 (function () {
   var VERSES = [
     { ref: 'Psalm 144:1', text: 'Praise be to the Lord my Rock, who trains my hands for war, my fingers for battle.' },
@@ -13,22 +14,28 @@
     var figure = document.querySelector('.verse-plate');
     if (!figure) return;
     figure = figure.parentNode;
-    var engraving = figure.querySelector('.verse-engraving');
+    var images = figure.querySelectorAll('.verse-img');
     var text = figure.querySelector('.verse-text');
     var ref = figure.querySelector('.verse-ref');
-    if (!engraving || !text || !ref) return;
+    if (images.length !== VERSES.length || !text || !ref) return;
     var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var index = 0;
 
     function show(i) {
       var v = VERSES[i];
-      engraving.textContent = v.ref;
       text.textContent = '“' + v.text + '”';
       ref.textContent = v.ref.toUpperCase();
     }
 
+    function showImage(i) {
+      for (var k = 0; k < images.length; k++) {
+        images[k].classList.toggle('is-active', k === i);
+      }
+    }
+
     function next() {
       index = (index + 1) % VERSES.length;
+      showImage(index);
       if (reduceMotion) { show(index); return; }
       figure.classList.add('verse-fading');
       setTimeout(function () {

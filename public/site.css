@@ -52,11 +52,11 @@ button[disabled]{opacity:.75;cursor:progress !important}
 @media (max-width: 600px){
 main section>div{padding-top:48px !important;padding-bottom:48px !important}
 }
-/* Home page pistol: rotating scripture engraved on the slide */
-@font-face{font-family:'UnifrakturCook';src:url('/fonts/unifrakturcook-700.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
-.verse-plate{position:relative;width:100%;max-width:520px;container-type:inline-size}
-.verse-plate img{display:block;width:100%;height:auto}
-.verse-engraving{position:absolute;left:19.3%;top:11.6%;font-family:'UnifrakturCook',serif;font-weight:700;font-size:5.65cqw;letter-spacing:0.2cqw;line-height:1;white-space:nowrap;color:#D9D9D9;text-shadow:0 0.06cqw 0 rgba(0,0,0,.55),0 -0.04cqw 0 rgba(255,255,255,.35);pointer-events:none;transition:opacity .6s ease}
+/* Home page pistol: one engraved photo per scripture, cross-faded every minute */
+.verse-plate{position:relative;width:100%;max-width:520px}
+.verse-img{display:block;width:100%;height:auto;transition:opacity .8s ease}
+.verse-img+.verse-img{position:absolute;inset:0}
+.verse-img:not(.is-active){opacity:0}
 .verse-text,.verse-ref{transition:opacity .6s ease}
-.verse-fading .verse-engraving,.verse-fading .verse-text,.verse-fading .verse-ref{opacity:0}
-@media (prefers-reduced-motion: reduce){.verse-engraving,.verse-text,.verse-ref{transition:none}}
+.verse-fading .verse-text,.verse-fading .verse-ref{opacity:0}
+@media (prefers-reduced-motion: reduce){.verse-img,.verse-text,.verse-ref{transition:none}}
