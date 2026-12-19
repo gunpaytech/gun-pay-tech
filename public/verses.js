@@ -4,7 +4,7 @@
 (function () {
   var VERSES = [
     { ref: 'Psalm 144:1', text: 'Praise be to the Lord my Rock, who trains my hands for war, my fingers for battle.' },
-    { ref: 'Ephesians 6:11', text: 'Put on the full armor of God, so that you can take your stand against the devil’s schemes.' },
+    { ref: 'Ephesians 6:13', text: 'Therefore put on the full armor of God, so that when the day of evil comes, you may be able to stand your ground, and after you have done everything, to stand.' },
     { ref: 'Colossians 3:17', text: 'And whatever you do, whether in word or deed, do it all in the name of the Lord Jesus, giving thanks to God the Father through him.' }
   ];
   var INTERVAL_MS = 60000;
